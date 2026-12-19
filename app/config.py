@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = 8000
     environment: str = "development"
+    database_url: str = ""
 
 
 settings = Settings()
