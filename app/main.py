@@ -2,17 +2,16 @@ import uvicorn
 from fastapi import FastAPI
 
 from app.config import settings
-from app.routers import root
+import app.routers as routers
 from app.entity.user import User
 from app.database import BaseTable,engine
 
 # 创建数据库表
 BaseTable.metadata.create_all(engine)
 
-app = FastAPI(title=settings.app_name)
+app = FastAPI(title=settings.app_name,root_path="/api")
 
-app.include_router(root.router)
-
+app.include_router(routers.auth_router)
 
 def main() -> None:
     uvicorn.run(app, host=settings.host, port=settings.port)
