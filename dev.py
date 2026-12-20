@@ -1,11 +1,15 @@
 """开发服务器：监听 app 目录改动并自动重启 uvicorn"""
 
 from __future__ import annotations
+
 import subprocess
 import sys
 from pathlib import Path
+
 from watchfiles import PythonFilter, watch
+
 from app.config import settings
+
 ROOT = Path(__file__).resolve().parent
 APP_DIR = ROOT / "app"
 
@@ -23,6 +27,8 @@ def spawn() -> subprocess.Popen:
             settings.host,
             "--port",
             str(settings.port),
+            "--root-path",
+            settings.root_path,
         ]
     )
 

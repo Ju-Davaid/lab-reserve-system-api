@@ -13,8 +13,12 @@ class Settings(BaseSettings):
     app_name: str = "Lab Reserve System API"
     host: str = "127.0.0.1"
     port: int = 8000
+    root_path: str = "/api"
     environment: str = "development"
     database_url: str = ""
+    jwt_secret_key: str = "__davaid_ju_123456"
+    jwt_algorithm: str = "HS256"
+    jwt_token_expire_hours: int = 24
 
 
 settings = Settings()

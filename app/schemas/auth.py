@@ -1,8 +1,10 @@
 from pydantic import BaseModel, ConfigDict
 
+
 class LoginRequest(BaseModel):
     username: str
     password: str
+
 
 class UserResponse(BaseModel):
     username: str
