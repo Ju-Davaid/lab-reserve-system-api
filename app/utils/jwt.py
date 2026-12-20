@@ -1,4 +1,5 @@
 import datetime
+from typing import Any
 
 import jwt
 
@@ -20,20 +21,20 @@ def create_jwt_token(user_id: str) -> str:
     )
     payload = {
         "user_id": user_id,
-        "expiredAt": expiredAt,
+        "exp": expiredAt,
     }
     return jwt.encode(
         payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm
     )
 
 
-def decode_jwt_token(token: str) -> dict:
+def decode_jwt_token(token: str) -> dict[str,Any]:
     """解码JWT令牌
     Args:
         token (str): JWT令牌，用于验证用户身份
 
     Returns:
-        用户ID，从JWT中提取的唯一标识符
+        包含用户信息的字典
     """
     payload = jwt.decode(
         token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm]
